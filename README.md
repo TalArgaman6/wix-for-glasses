@@ -6,3 +6,5 @@ A scroll-driven 3D concept (three.js) showing how a homepage could be taken apar
 Unofficial concept prototype. Not an official Wix page. The example sites other than Wix.com are invented.
 
 Open `index.html` in a browser (needs internet for three.js and Google Fonts).
+
+VR: tap the VR button in the header. On a WebXR headset (e.g. Quest browser) it starts an immersive session. Otherwise it opens a look-around preview (drag, or tilt a phone; Split view for a Cardboard-style viewer).

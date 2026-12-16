@@ -173,11 +173,28 @@ html[data-theme=light] .rules li{color:#323232}
 html[data-theme=light] .matrix td{background:rgba(237,239,243,.92)}
 html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
 @media (max-width:700px),(max-aspect-ratio:1/1){html[data-theme=light] .copy{text-shadow:0 1px 12px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85)}}
+.vrb{margin-left:auto;pointer-events:auto;height:44px;padding:0 15px 0 12px;border-radius:99px;display:inline-flex;gap:7px;align-items:center;background:rgba(50,50,50,.7);color:#FFFFFF;border:1px solid #5A5A5A;cursor:pointer;font:700 13px/1 "Wix Madefor Text",sans-serif;letter-spacing:.06em;transition:border-color .2s}
+.vrb:hover{border-color:var(--c3)}
+.vrb:focus-visible,.vrbar button:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+.vrb svg{width:22px;height:22px}
+.top .theme{margin-left:0}
+.vrbar{display:none;position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);flex-direction:column;align-items:center;gap:8px;max-width:94vw;transition:opacity .5s}
+.vrbar.idle{opacity:0}
+.vrbar p{margin:0;padding:7px 14px;border-radius:99px;background:rgba(30,30,30,.82);color:#EDEFF3;font:500 12px/1.3 "Wix Madefor Text",sans-serif;text-align:center}
+.vrbar div{display:flex;gap:8px}
+.vrbar button{height:40px;padding:0 18px;border-radius:99px;border:1px solid #5A5A5A;background:#1E1E1E;color:#FFFFFF;font:600 13px/1 "Wix Madefor Text",sans-serif;cursor:pointer}
+.vrbar button[aria-pressed=true]{background:#1DC8F2;color:#1E1E1E;border-color:#1DC8F2}
+html.vr{overflow:hidden}
+html.vr main,html.vr .top,html.vr .dots,html.vr #labels,html.vr .bar{display:none!important}
+html.vr .vrbar{display:flex}
+html.vr #gl{touch-action:none;cursor:grab}
+html[data-theme=light] .vrb{background:#FFFFFF;color:#1E1E1E;border-color:#D3D5D9}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
 <div class="top"><span>Wix homepage on glasses</span><i>unofficial concept</i>
+  <button type="button" class="vrb" id="vrBtn" aria-label="View in VR" title="View in VR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-3l-1.5-2h-3L9 17H6a3 3 0 0 1-3-3z"/></svg>VR</button>
   <button type="button" class="theme" id="themeBtn" aria-label="Switch to light mode" aria-pressed="false">
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -186,6 +203,7 @@ html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
   <a href="#ch-1" aria-label="Chapter 1: Intro"></a><a href="#ch-2" aria-label="Chapter 2: Four layers"></a><a href="#ch-3" aria-label="Chapter 3: The glance"></a><a href="#ch-4" aria-label="Chapter 4: How a surface decides"></a><a href="#ch-5" aria-label="Chapter 5: Examples"></a><a href="#ch-6" aria-label="Chapter 6: Next"></a>
 </nav>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="vrbar" id="vrBar" role="toolbar" aria-label="VR controls"><p id="vrHint"></p><div><button type="button" id="vrExit">Exit VR</button><button type="button" id="vrSplit" aria-pressed="false">Split view</button></div></div>
 <div id="labels" aria-hidden="true">
   <svg id="lines"><line style="stroke:var(--c0)"/><line style="stroke:var(--c1)"/><line style="stroke:var(--c2)"/><line style="stroke:var(--c3)"/></svg>
   <div class="lbl" style="--c:var(--c0)"><b>01</b><span>Brand</span><small>colors · type · identity</small></div>
@@ -478,7 +496,7 @@ html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
   };
   const drawData = x => {
     const L = isLight();
-    x.fillStyle = L ? 'rgba(30,30,30,.95)' : 'rgba(30,30,30,.62)'; rr(x, 40, 90, W - 80, H - 150, 26); x.fill();
+    x.fillStyle = L ? 'rgba(30,30,30,.95)' : 'rgba(30,30,30,.8)'; rr(x, 40, 90, W - 80, H - 150, 26); x.fill();
     x.strokeStyle = '#1DC8F2'; x.lineWidth = 3; x.setLineDash([14, 10]); x.stroke(); x.setLineDash([]);
     x.fillStyle = '#1DC8F2'; x.font = `600 22px ${FI}`; x.fillText('STRUCTURED DATA  ·  WHAT AN AGENT READS', 84, 150);
     const K = '#8DE2F7', S = '#B58ACD', N = '#95CDD7', P = '#D3D5D9';
@@ -557,6 +575,7 @@ html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
       layers.forEach((L, i) => L.userData.edge.material.color.set((Lt ? EDGE_LIGHT : EDGE_DARK)[i]));
       if (hudHook) hudHook(EX[current]);
       const dt = layers[3].material.map, c = dt.image, cx = c.getContext('2d'); cx.clearRect(0, 0, c.width, c.height); drawData(cx); dt.needsUpdate = true;
+      if (vr) vrTheme();
     };
     themeHook();
     hudHook = d => { const c = hudTex.image, x = c.getContext('2d'); x.clearRect(0, 0, 640, 400); drawHud(x, d); hudTex.needsUpdate = true; };
@@ -581,6 +600,7 @@ html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
   };
   let narrow = false;
   const resize = () => {
+    if (renderer.xr.isPresenting) return;
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
     narrow = innerWidth <= 700 || innerWidth / innerHeight <= 1;
@@ -664,10 +684,217 @@ html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
     placeLabels(e);
   }
 
+
+  /* ---------- VR: a WebXR headset session, or a look-around preview ---------- */
+  const vrBtn = $('#vrBtn'), vrBar = $('#vrBar'), vrHint = $('#vrHint'), vrSplitBtn = $('#vrSplit');
+  const vrRoot = new THREE.Group(); vrRoot.visible = false; scene.add(vrRoot); scene.add(camera);
+  const panelHolder = new THREE.Group(), glassesHolder = new THREE.Group(), tabRow = new THREE.Group();
+  vrRoot.add(panelHolder, glassesHolder, tabRow);
+  panelHolder.position.set(-1.05, 1.5, -2.7); panelHolder.rotation.y = .36; panelHolder.scale.setScalar(.55);
+  glassesHolder.position.set(1.35, 1.5, -2.5); glassesHolder.rotation.y = -.45; glassesHolder.scale.setScalar(.4);
+  tabRow.position.set(0, .98, -1.8); tabRow.rotation.x = -.32;
+
+  const mkLabel = (title, sub, wm, hm) => {
+    const cw = 1024, ch = Math.round(cw * hm / wm);
+    return new THREE.Mesh(new THREE.PlaneGeometry(wm, hm), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(cw, ch, x => {
+      x.fillStyle = 'rgba(30,30,30,.9)'; rr(x, 3, 3, cw - 6, ch - 6, ch * .3); x.fill(); x.strokeStyle = 'rgba(29,200,242,.75)'; x.lineWidth = 4; x.stroke();
+      x.textAlign = 'center'; x.fillStyle = '#FFFFFF'; x.font = `700 ${Math.round(ch * (sub ? .38 : .46))}px ${F}`; x.fillText(title, cw / 2, sub ? ch * .5 : ch * .64);
+      if (sub) { x.fillStyle = '#95CDD7'; x.font = `500 ${Math.round(ch * .21)}px ${FI}`; x.fillText(sub, cw / 2, ch * .8); }
+    }) }));
+  };
+  const put = (m, x, y, z, parent = vrRoot) => { m.position.set(x, y, z); parent.add(m); return m; };
+  put(mkLabel('Wix homepage on glasses', 'unofficial concept · VR preview', 2.3, .38), 0, 2.95, -2.9);
+  put(mkLabel('Four layers, pulled apart', 'brand · content · actions · data', 1.5, .3), -1.05, 2.42, -2.7);
+  put(mkLabel('The glasses card', 'only the glance, nothing more', 1.5, .3), 1.35, 2.42, -2.5);
+  put(mkLabel('Pick a site: the glasses card updates', null, 1.7, .15), 0, .74, -1.95);
+
+  const tabKeys = Object.keys(EX), tabMeshes = [];
+  const drawTab = m => {
+    const c = m.material.map.image, x = c.getContext('2d'), on = m.userData.key === current, hot = m.userData.hot;
+    x.clearRect(0, 0, c.width, c.height);
+    x.fillStyle = on ? '#1DC8F2' : hot ? '#323232' : 'rgba(30,30,30,.92)'; rr(x, 4, 4, c.width - 8, c.height - 8, 44); x.fill();
+    x.strokeStyle = on ? '#8DE2F7' : hot ? '#FFFFFF' : '#5A5A5A'; x.lineWidth = hot ? 7 : 4; x.stroke();
+    x.textAlign = 'center'; x.fillStyle = on ? '#1E1E1E' : '#FFFFFF'; x.font = `600 56px ${FI}`; x.fillText(EX[m.userData.key].tab, c.width / 2, c.height / 2 + 19);
+    m.material.map.needsUpdate = true; m.userData.st = (on ? 'on' : '') + (hot ? 'hot' : '');
+  };
+  tabKeys.forEach((k, i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(.44, .14), new THREE.MeshBasicMaterial({ map: tex(512, 160, () => {}), transparent: true, depthWrite: false }));
+    m.userData.key = k; m.position.x = (i - (tabKeys.length - 1) / 2) * .48; tabRow.add(m); tabMeshes.push(m); drawTab(m);
+  });
+
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(5, 64), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(512, 512, x => { const g = x.createRadialGradient(256, 256, 0, 256, 256, 256); g.addColorStop(0, 'rgba(58,147,151,.4)'); g.addColorStop(1, 'rgba(58,147,151,0)'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); }) }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = .002; vrRoot.add(floor);
+  const polar = new THREE.PolarGridHelper(4.5, 12, 9, 64, 0x3A9397, 0x3A9397);
+  polar.material.vertexColors = false; polar.material.needsUpdate = true; polar.material.transparent = true; polar.material.opacity = .3; polar.material.depthWrite = false; polar.position.y = .004; vrRoot.add(polar);
+
+  const reticle = new THREE.Mesh(new THREE.RingGeometry(.011, .016, 32), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, depthTest: false, opacity: .9 }));
+  reticle.position.z = -1; reticle.renderOrder = 99; reticle.visible = false; camera.add(reticle);
+
+  const ray = new THREE.Raycaster(), tmpM = new THREE.Matrix4(), stereo = new THREE.StereoCamera(), ndc = new THREE.Vector2();
+  const tabAt = () => ray.intersectObjects(tabMeshes, false)[0] || null;
+  const pickTab = h => { if (h && h.object.userData.key !== current) renderExample(h.object.userData.key); };
+  const syncTabs = hotObj => tabMeshes.forEach(m => { const hot = m === hotObj; m.userData.hot = hot; const st = (m.userData.key === current ? 'on' : '') + (hot ? 'hot' : ''); if (st !== m.userData.st) drawTab(m); });
+
+  let vr = null, vrScroll = 0, lightsSaved = null, idleTimer = 0;
+  const vrTheme = () => {
+    const Lt = isLight();
+    scene.background = vr ? new THREE.Color(Lt ? 0xEDEFF3 : 0x1E1E1E) : null;
+    polar.material.color.set(Lt ? 0x7C7B7B : 0x3A9397); polar.material.opacity = Lt ? .4 : .3;
+  };
+
+  function updateVR(t) {
+    const k = idle, e = .84 + .1 * Math.sin(t * .6) * k;
+    panel.scale.setScalar(1); panel.position.set(0, Math.sin(t * .8) * .03 * k, 0); panel.rotation.set(0, Math.sin(t * .3) * .28 * k - .12, 0);
+    layers.forEach((L, i) => { L.position.set((i - 1.5) * .1 * e, 0, (i - 1.5) * .6 * e); L.scale.setScalar(1); L.material.opacity = 1; L.userData.edge.material.opacity = .9; });
+    shadow.material.opacity = 0;
+    glasses.visible = true; glassMats.forEach(([m, b]) => { m.opacity = b; }); glasses.scale.setScalar(1);
+    glasses.rotation.set(Math.sin(t * .5) * .03 * k, Math.sin(t * .35) * .3 * k, 0); glasses.position.set(0, Math.sin(t * .7) * .05 * k, 0);
+    hud.material.opacity = 1; glow.material.opacity = .45 + .12 * Math.sin(t * 2) * k; led.scale.setScalar(1 + .35 * Math.sin(t * 3) * k);
+    dust.position.set(0, 1.5, -3); dust.rotation.y = t * .015 * k;
+  }
+
+  function showVR(on) {
+    html.classList.toggle('vr', on); vrRoot.visible = on; stage.visible = !on;
+    if (on) {
+      vrScroll = scrollY;
+      panelHolder.add(panel); glassesHolder.add(glasses);
+      lightsSaved = [mintL.position.clone(), blueL.position.clone()]; mintL.position.set(-2.5, 2.6, -1); blueL.position.set(3, 1.5, -1);
+      camera.fov = 70; camera.near = .05; camera.updateProjectionMatrix();
+    } else {
+      stage.add(panel); stage.add(glasses);
+      if (lightsSaved) { mintL.position.copy(lightsSaved[0]); blueL.position.copy(lightsSaved[1]); }
+      camera.fov = 40; camera.near = .1; camera.position.set(0, 0, 6); camera.rotation.set(0, 0, 0, 'XYZ'); camera.updateProjectionMatrix();
+      reticle.visible = false; syncTabs(null);
+      scrollTo({ top: vrScroll, behavior: 'instant' });
+    }
+    vrTheme();
+  }
+
+  /* --- headset (WebXR) --- */
+  const xrCtl = [0, 1].map(i => {
+    const c = renderer.xr.getController(i), g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]);
+    const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x1DC8F2, transparent: true, opacity: .85 })); line.scale.z = 2.5; c.add(line); c.userData.line = line;
+    const aim = () => { tmpM.identity().extractRotation(c.matrixWorld); ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM); return tabAt(); };
+    c.userData.aim = aim; c.addEventListener('select', () => pickTab(aim()));
+    scene.add(c); return c;
+  });
+  function xrFrame(now) {
+    const t = (now - t0) / 1000; updateVR(t);
+    let hot = null;
+    xrCtl.forEach(c => { if (!c.visible) return; const h = c.userData.aim(); c.userData.line.scale.z = h ? h.distance : 2.5; if (h) hot = h.object; });
+    syncTabs(hot); renderer.render(scene, camera);
+  }
+  async function startXR(session) {
+    vr = { mode: 'xr', session };
+    showVR(true);
+    session.addEventListener('end', endVR);
+    try {
+      renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
+      renderer.setAnimationLoop(xrFrame);
+      await renderer.xr.setSession(session);
+    } catch (err) {
+      console.warn('WebXR failed, using preview', err);
+      try { session.end(); } catch (e) {}
+      endVR(); startPreview();
+    }
+  }
+
+  /* --- preview (no headset): drag or tilt to look around, split view for a viewer --- */
+  const zee = new THREE.Vector3(0, 0, 1), up = new THREE.Vector3(0, 1, 0), eul = new THREE.Euler(), qA = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5)), qB = new THREE.Quaternion(), qD = new THREE.Quaternion(), qY = new THREE.Quaternion();
+  function onOri(e) {
+    if (!vr || vr.mode !== 'preview' || e.alpha == null) return;
+    const D = Math.PI / 180, o = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * D;
+    eul.set(e.beta * D, e.alpha * D, -e.gamma * D, 'YXZ'); qD.setFromEuler(eul); qD.multiply(qA); qD.multiply(qB.setFromAxisAngle(zee, -o));
+    if (vr.yaw0 == null) { eul.setFromQuaternion(qD, 'YXZ'); vr.yaw0 = eul.y; }
+    camera.quaternion.copy(qY.setFromAxisAngle(up, -vr.yaw0)).multiply(qD); vr.gyro = true;
+  }
+  const poke = () => { vrBar.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => vrBar.classList.add('idle'), 4500); };
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { if (vr && vr.mode === 'preview') { drag = { x: e.clientX, y: e.clientY, moved: 0 }; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointermove', e => {
+    if (!vr || vr.mode !== 'preview') return; poke();
+    vr.px = e.clientX / innerWidth * 2 - 1; vr.py = -(e.clientY / innerHeight * 2 - 1);
+    if (drag && !vr.gyro) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; vr.yaw += dx * .0055; vr.pitch = clamp(vr.pitch + dy * .0055, -1.2, 1.2); }
+    else if (drag) drag.moved += 1;
+  });
+  cv.addEventListener('pointerup', e => {
+    if (!vr || vr.mode !== 'preview' || !drag) return;
+    const tap = drag.moved < 8; drag = null;
+    if (tap && !vr.split) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); camera.updateMatrixWorld(); ray.setFromCamera(ndc, camera); pickTab(tabAt()); }
+  });
+  let lastT = 0;
+  function vrPreviewFrame(t) {
+    const dt = Math.min(.1, t - lastT); lastT = t;
+    updateVR(t);
+    const asp = innerWidth / innerHeight, portrait = asp < 1 && !vr.split;
+    camera.fov = portrait ? Math.min(100, 2 * Math.atan(Math.tan(35 * Math.PI / 180) * 1.3 / asp) * 180 / Math.PI) : 70;
+    camera.aspect = asp; camera.updateProjectionMatrix();
+    camera.position.set(0, 1.55, portrait ? 1.4 : 0);
+    if (!vr.gyro) camera.rotation.set(vr.pitch, -vr.yaw, 0, 'YXZ');
+    camera.updateMatrixWorld();
+    const gaze = vr.split || vr.gyro; reticle.visible = gaze;
+    if (gaze) ndc.set(0, 0); else ndc.set(vr.px || 0, vr.py || 0);
+    ray.setFromCamera(ndc, camera); const h = tabAt(), obj = h ? h.object : null;
+    syncTabs(obj);
+    if (gaze) {
+      if (obj && obj === vr.gazeObj) vr.dwell += dt; else { vr.gazeObj = obj; vr.dwell = 0; }
+      if (obj && vr.dwell > 1.1) { pickTab(h); vr.dwell = 0; }
+      const p = obj ? vr.dwell / 1.1 : 0; reticle.scale.setScalar(1 + p * 1.2); reticle.material.color.set(obj ? 0x1DC8F2 : 0xFFFFFF);
+    }
+    const w = innerWidth, hh = innerHeight;
+    if (vr.split) {
+      stereo.aspect = .5; stereo.update(camera);
+      renderer.setScissorTest(true);
+      renderer.setViewport(0, 0, w / 2, hh); renderer.setScissor(0, 0, w / 2, hh); renderer.render(scene, stereo.cameraL);
+      renderer.setViewport(w / 2, 0, w / 2, hh); renderer.setScissor(w / 2, 0, w / 2, hh); renderer.render(scene, stereo.cameraR);
+      renderer.setScissorTest(false); renderer.setViewport(0, 0, w, hh);
+    } else renderer.render(scene, camera);
+  }
+  function startPreview() {
+    vr = { mode: 'preview', split: false, yaw: 0, pitch: 0, gyro: false, yaw0: null, dwell: 0, gazeObj: null };
+    showVR(true); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    vrHint.textContent = 'Drag to look around · on a phone, tilt it · tap a site button below the glasses';
+    vrSplitBtn.style.display = ''; vrSplitBtn.setAttribute('aria-pressed', 'false'); poke();
+    if (matchMedia('(pointer:coarse)').matches && typeof DeviceOrientationEvent !== 'undefined') {
+      const go = () => addEventListener('deviceorientation', onOri);
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') go(); }).catch(() => {}); else go();
+    }
+  }
+  vrSplitBtn.addEventListener('click', () => {
+    if (!vr || vr.mode !== 'preview') return;
+    vr.split = !vr.split; vrSplitBtn.setAttribute('aria-pressed', String(vr.split));
+    vrHint.textContent = vr.split ? 'Put the phone in a Cardboard-style viewer · look at a button for a second to pick it' : 'Drag to look around · on a phone, tilt it · tap a site button below the glasses';
+    if (vr.split) { try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }
+    poke();
+  });
+
+  function endVR() {
+    if (!vr) return;
+    const was = vr; vr = null;
+    removeEventListener('deviceorientation', onOri);
+    renderer.setAnimationLoop(null); renderer.xr.enabled = false;
+    if (was.mode === 'xr') { try { was.session.end(); } catch (e) {} }
+    try { if (document.fullscreenElement) document.exitFullscreen(); screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
+    renderer.setScissorTest(false); showVR(false); resize();
+  }
+  $('#vrExit').addEventListener('click', endVR);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && vr) endVR(); });
+
+  let xrOK = false;
+  if (navigator.xr && navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-vr').then(ok => { xrOK = ok; if (ok) vrBtn.title = 'View in your VR headset'; }).catch(() => {});
+  vrBtn.title = 'Look around in 3D (VR preview)';
+  vrBtn.addEventListener('click', () => {
+    if (vr) return;
+    if (xrOK) navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor'] }).then(startXR).catch(() => startPreview());
+    else startPreview();
+  });
+  window.__vr = { enter: () => vrBtn.click(), exit: () => endVR(), get on() { return !!vr; }, get mode() { return vr && vr.mode; } };
+
   let sT = 0, sS = 0, t0 = performance.now(), activeDot = -1;
   const bar = $('#bar');
   function frame(now) {
     const t = (now - t0) / 1000;
+    if (vr) { if (vr.mode === 'preview') vrPreviewFrame(t); requestAnimationFrame(frame); return; }
     sT = target();
     sS = reduce ? sT : sS + (sT - sS) * .085;
     px += (tx - px) * .06; py += (ty - py) * .06;

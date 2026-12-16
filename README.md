@@ -1,0 +1,8 @@
+# Wix homepage on glasses (unofficial concept)
+
+A scroll-driven 3D concept (three.js) showing how a homepage could be taken apart into layers
+(brand, content, actions, data) and re-rendered for phone, smart glasses, voice and full page.
+
+Unofficial concept prototype. Not an official Wix page. The example sites other than Wix.com are invented.
+
+Open `index.html` in a browser (needs internet for three.js and Google Fonts).

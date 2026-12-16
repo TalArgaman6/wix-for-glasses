@@ -7,4 +7,4 @@ Unofficial concept prototype. Not an official Wix page. The example sites other 
 
 Open `index.html` in a browser (needs internet for three.js and Google Fonts).
 
-VR: tap the VR button in the header. On a WebXR headset (e.g. Quest browser) it starts an immersive session. Otherwise it opens a look-around preview (drag, or tilt a phone; Split view for a Cardboard-style viewer).
+VR: the fifth surface. Tap VR in the header (or the VR card) and the selected site is rebuilt as a place you stand in: hero ahead, features within reach, facts, voice and the source record at your sides. On a WebXR headset (e.g. Quest browser) it starts an immersive session; otherwise it opens a look-around preview (drag, or tilt a phone; Split view for a Cardboard-style viewer).

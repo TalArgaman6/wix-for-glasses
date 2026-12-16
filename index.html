@@ -478,10 +478,10 @@ html[data-theme=light] .matrix td:first-child{color:#1E1E1E}
   };
   const drawData = x => {
     const L = isLight();
-    x.fillStyle = L ? 'rgba(255,255,255,.74)' : 'rgba(30,30,30,.62)'; rr(x, 40, 90, W - 80, H - 150, 26); x.fill();
-    x.strokeStyle = L ? '#0D525A' : '#1DC8F2'; x.lineWidth = 3; x.setLineDash([14, 10]); x.stroke(); x.setLineDash([]);
-    x.fillStyle = L ? '#0D525A' : '#1DC8F2'; x.font = `600 22px ${FI}`; x.fillText('STRUCTURED DATA  ·  WHAT AN AGENT READS', 84, 150);
-    const K = L ? '#0D525A' : '#8DE2F7', S = L ? '#46096A' : '#B58ACD', N = L ? '#3A9397' : '#95CDD7', P = L ? '#5A5A5A' : '#D3D5D9';
+    x.fillStyle = L ? 'rgba(30,30,30,.95)' : 'rgba(30,30,30,.62)'; rr(x, 40, 90, W - 80, H - 150, 26); x.fill();
+    x.strokeStyle = '#1DC8F2'; x.lineWidth = 3; x.setLineDash([14, 10]); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#1DC8F2'; x.font = `600 22px ${FI}`; x.fillText('STRUCTURED DATA  ·  WHAT AN AGENT READS', 84, 150);
+    const K = '#8DE2F7', S = '#B58ACD', N = '#95CDD7', P = '#D3D5D9';
     const lines = [[['{', P]], [['  "@type": ', K], ['"Organization"', S], [',', P]], [['  "name": ', K], ['"Wix.com"', S], [',', P]], [['  "founded": ', K], ['2006', N], [',', P]], [['  "tagline": ', K], ['"Free to start"', S], [',', P]], [['  "sites": ', K], ['"300M+ built on Wix"', S], [',', P]], [['  "features": ', K], ['["Ecommerce", …]', S], [',', P]], [['  "faq": ', K], ['["What is Wix?", …]', S], [',', P]], [['  "action": ', K], ['"Get Started"', S]], [['}', P]]];
     x.font = `500 31px ${FM}`;
     lines.forEach((ln, i) => { let px = 84; ln.forEach(([t, c]) => { x.fillStyle = c; x.fillText(t, px, 214 + i * 48); px += x.measureText(t).width; }); });
